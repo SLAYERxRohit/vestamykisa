@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Vesta ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       PETAL CANVAS (persistent background layer)
+  ═══════════════════════════════════════════════ -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════
+       SCREEN 0 — OPENING
+  ═══════════════════════════════════════════════ -->
+  <section id="opening" class="screen active">
+    <div class="opening-content">
+      <p class="opening-eyebrow">a letter, a garden, a promise</p>
+      <h1 class="opening-name">Hey Vesta <span class="heart-pulse">❤️</span></h1>
+      <p class="opening-line line-1">"You once said I've never done anything special for you…"</p>
+      <p class="opening-line line-2">So I built something just for you.</p>
+      <button id="enterBtn" class="cta-btn">
+        <span class="btn-text">Begin</span>
+        <span class="btn-petal">🌹</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN EXPERIENCE (hidden until enter)
+  ═══════════════════════════════════════════════ -->
+  <main id="mainExperience" class="hidden">
+
+    <!-- ── NAV ── -->
+    <nav id="floatNav">
+      <button data-target="chap1" title="About Her">🌸</button>
+      <button data-target="chap2" title="Our Story">🕰️</button>
+      <button data-target="chap3" title="Things Unsaid">💌</button>
+      <button data-target="chap4" title="Rose Garden">🌹</button>
+      <button data-target="finalLetter" title="Final Letter">✉️</button>
+    </nav>
+
+    <!-- ════════════════════════════════════════════
+         CHAPTER 1 — ABOUT HER
+    ════════════════════════════════════════════ -->
+    <section id="chap1" class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter One</span>
+        <h2 class="chapter-title">All About Vesta</h2>
+        <!-- EDIT: name meaning block -->
+        <p class="chapter-subtitle">
+          Vesta — goddess of the sacred flame. The Romans believed she kept the fire of home alive.
+          You do exactly that. Wherever you are, there is warmth.
+        </p>
+      </div>
+
+      <div class="cards-grid" id="aboutCards">
+        <!-- Cards are injected by script.js from the ABOUT_HER data object -->
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         CHAPTER 2 — OUR STORY
+    ════════════════════════════════════════════ -->
+    <section id="chap2" class="chapter chapter-dark">
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter Two</span>
+        <h2 class="chapter-title">Our Story</h2>
+        <p class="chapter-subtitle">Every great story starts with a small, stupid brave move.</p>
+      </div>
+
+      <div class="timeline" id="storyTimeline">
+        <!-- Injected by script.js from STORY data -->
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         CHAPTER 3 — THINGS I NEVER SAY ENOUGH
+    ════════════════════════════════════════════ -->
+    <section id="chap3" class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter Three</span>
+        <h2 class="chapter-title">Things I Never Say Enough</h2>
+        <p class="chapter-subtitle">Words I mean. Every single one.</p>
+      </div>
+
+      <div class="notes-grid" id="notesGrid">
+        <!-- Injected by script.js from NOTES data -->
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         CHAPTER 4 — ROSE GARDEN MINI GAME
+    ════════════════════════════════════════════ -->
+    <section id="chap4" class="chapter chapter-garden">
+      <div class="chapter-header">
+        <span class="chapter-label">Chapter Four</span>
+        <h2 class="chapter-title">A Garden of 1000 Roses</h2>
+        <p class="chapter-subtitle">
+          If I could, I'd give you 1000 roses.<br>
+          Since I can't place them all in front of you,<br>
+          I built a garden where you can walk through them.
+        </p>
+        <button id="startGameBtn" class="cta-btn cta-sm">Enter the Garden 🌹</button>
+      </div>
+
+      <!-- GAME CANVAS WRAPPER -->
+      <div id="gameWrapper" class="hidden">
+        <div id="gameHUD">
+          <span id="roseCounter">🌹 0 / 12</span>
+          <span id="roseMsg" class="rose-msg"></span>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div id="mobilePad">
+          <button class="pad-btn" id="padUp">▲</button>
+          <div class="pad-row">
+            <button class="pad-btn" id="padLeft">◀</button>
+            <button class="pad-btn" id="padDown">▼</button>
+            <button class="pad-btn" id="padRight">▶</button>
+          </div>
+        </div>
+        <p class="game-hint desktop-hint">Arrow keys or WASD to move • Collect all roses 🌹</p>
+      </div>
+
+      <!-- BLOOM FINALE overlay -->
+      <div id="bloomFinale" class="hidden">
+        <div class="finale-inner">
+          <h2>🌹 You collected all the roses 🌹</h2>
+          <p class="finale-msg">"1000 feelings in one garden. Every single one was about you."</p>
+          <button id="continueBtn" class="cta-btn cta-sm">Read my letter ✉️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         FINAL LETTER
+    ════════════════════════════════════════════ -->
+    <section id="finalLetter" class="chapter chapter-finale">
+      <div class="letter-wrap">
+        <div class="letter-paper">
+          <p class="letter-date">— written with all my heart —</p>
+          <h2 class="letter-salutation">Dear Vesta,</h2>
+
+          <div class="letter-body">
+            <!-- EDIT: personalise any paragraph below -->
+            <p>You said I've never done anything special for you. Maybe you were right. Maybe I wasn't always good at turning the feelings inside me into something you could actually see or hold.</p>
+
+            <p>But every card on this page, every memory in this timeline, every rose in that garden — none of it is a template. It's you. Your favourite bubbletea flavour. Your laugh when you send voice notes. The way you're building your manga from scratch. The way you want your own apartment, your own name, your own story — and I think that is the most beautiful thing about you.</p>
+
+            <p>You deserve someone who spends on her, who shows up, who remembers the small things. You are not materialistic — you just know what love should feel like. And you are right. I am going to prove you right about that.</p>
+
+            <p>I found you on an app. I sent a reel. You asked how many girls I'd forwarded it to. I gave you my password just to show you it was only you. You changed the account name to <em>"ilovemywife vesta"</em> — and honestly? Best username in history. That was the moment I started falling, and I haven't stopped since.</p>
+
+            <p>I want to travel the world with you. Take you on creative dates. Watch Frozen with you a hundred more times. Be your Roblox buddy. Read your manga on the day it's published. Stand at your door one day — in Russia, wherever you are — and finally hug you for real. I have already decided: if you want me to take the surname Zima, I will. Because a name is just letters until it belongs to the right story.</p>
+
+            <p>I love the way you breathe. Your smile. Your cheeks. The voice notes. Every TikTok you finally trusted me with. The way you made me laugh even when I was the clumsy one who forgot things. I am sorry for every time I made you feel unimportant. You were always the most important thing.</p>
+
+            <p>One day I will stand in front of you and say all of this out loud. Until then — this garden is yours. Walk through it whenever you need to remember.</p>
+          </div>
+
+          <p class="letter-closing">Yours, completely and without a single doubt.</p>
+          <p class="letter-sign">❤️ Forever my favourite person ❤️</p>
+        </div>
+      </div>
+
+      <div class="finale-petals" aria-hidden="true"></div>
+    </section>
+
+  </main><!-- /mainExperience -->
+
+  <script src="script.js"></script>
+</body>
+</html>
